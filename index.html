@@ -104,6 +104,17 @@
 .wb-suite-back .wb-suite-arrow{font-size:14px;line-height:1}
 @media (max-width:600px){.wb-suite-back{height:32px;padding:0 12px;font-size:12px}}
 </style>
+
+<style>
+/* 单元 PDF 下载按钮（注入，独立于站点样式） */
+a.wb-dlpdf{display:block;width:calc(100% - 40px);max-width:520px;margin:10px auto 0;padding:12px 14px;
+  border:1.5px solid var(--pink-l,#e7c9d6);border-radius:12px;background:var(--card,#fff);
+  color:var(--pink-d,#b5567f);text-align:center;text-decoration:none;font-size:15px;font-weight:600;
+  font-family:inherit;transition:.18s;line-height:1.4}
+a.wb-dlpdf:hover{background:var(--pink-l,#f7e6ee)}
+a.wb-dlpdf small{display:block;font-size:11.5px;font-weight:400;opacity:.72;margin-top:2px}
+a.wb-dlpdf.missing{opacity:.45;pointer-events:none}
+</style>
 </head>
 <body>
 <a class="wb-suite-back" href="https://shuzitong585.github.io/" title="返回「考研词汇 · 四阶通关」合集首页"><span class="wb-suite-arrow" aria-hidden="true">&#8592;</span><span>四阶通关 · 词汇合集</span></a>
@@ -252,7 +263,7 @@ var ALL5500 = {"U01":{"id":"U01","title":"What Is a Free Bus Ride Worth?","subti
     var u=DATA[currentId],s=us(currentId);
     $("sel-title").textContent=currentId+" · "+u.title;
     $("sel-subtitle").textContent=u.subtitle||"";
-    $("sel-note").textContent="30 道题 · "+u.wordCount+" 个目标词 · 阅读 + 仿真练习 + 词频考点 + 语境义 + 原文填空"+(s.best?" · 最好成绩 "+s.best+"/30":"");
+    $("sel-note").textContent="30 道题 · "+u.wordCount+" 个目标词 · 阅读 + 仿真练习 + 词频考点 + 语境义 + 原文填空"+(s.best?" · 最好成绩 "+s.best+"/30":"");var _dl=document.getElementById("wb-dlpdf");if(_dl){_dl.href="pdf/2900_quiz_"+currentId+".pdf";_dl.setAttribute("download",currentId+"_闯关练习.pdf");_dl.classList.remove("missing");}
     $("resume-btn").hidden=!s.wrong.length;
     $("checkin-btn").hidden=!s.completed;
     $("start-btn").textContent=s.completed?"再做一次":"开始闯关";
@@ -444,6 +455,17 @@ var ALL5500 = {"U01":{"id":"U01","title":"What Is a Free Bus Ride Worth?","subti
     download(drawCertificate(nm,false),"考研核心2900词-结业证书.png");
   };
   renderHome();
+})();
+</script>
+
+<script>
+(function(){
+  var note = document.getElementById("sel-note");
+  if(!note) return;
+  var a = document.createElement("a");
+  a.id = "wb-dlpdf"; a.className = "wb-dlpdf";
+  a.innerHTML = "📄 下载本单元 PDF<small>30 题闯关练习 + 答案解析 · 可打印</small>";
+  note.parentNode.insertBefore(a, note.nextSibling);
 })();
 </script>
 </body>
